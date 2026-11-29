@@ -1,0 +1,5 @@
+'use strict';
+const rubrics={showcase:[['Problemática','20 %'],['Propuesta de valor','20 %'],['Prototipo funcional','25 %'],['Innovación tecnológica','15 %'],['Presentación del equipo','20 %']],scaleup:[['Problema e impacto','20 %'],['Solución, prototipo y escalamiento','35 %'],['Viabilidad comercial','30 %'],['Presentación y liderazgo','15 %']]};
+for(const [id,values] of Object.entries(rubrics)){const host=document.getElementById(id);if(host)for(const [name,weight] of values){const row=document.createElement('div');row.className='crit';const title=document.createElement('span');title.textContent=name;const number=document.createElement('strong');number.textContent=weight;row.append(title,number);host.append(row)}}
+const base=window.EVENTOS_CONFIG?.backendUrl;
+if(base){try{const url=new URL(base);if(url.protocol==='https:'&&url.hostname==='eventos.3seatech.com'){document.getElementById('backend-status').textContent='Backend configurado. Ingrese para autenticarse y acceder a proyectos, QR y jurados.';const link=document.getElementById('backend-link');link.href=url.href;link.hidden=false}}catch(_){}}
