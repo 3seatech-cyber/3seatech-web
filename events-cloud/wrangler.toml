@@ -1,0 +1,9 @@
+name = "3seatech-events-cloud"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "3seatech-events-cloud"
+database_id = "REPLACE_WITH_D1_ID"
