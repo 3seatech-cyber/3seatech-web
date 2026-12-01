@@ -1,3 +1,4 @@
+import {nacho} from './nacho.js';
 import {operations} from './operations.js';
 import {master} from './master.js';
 import {login,session} from './auth.js';
@@ -21,6 +22,7 @@ export default {async fetch(req,env){
  if(j.role!=='master')return json({error:'Prohibido'},403);
  if(p==='/api/master/ranking'&&m==='GET')return json((await env.DB.prepare("SELECT r.id round_id,r.phase,p.id,p.title,p.career,COUNT(*) votes,AVG(v.score) score FROM votes v JOIN rounds r ON r.id=v.round_id JOIN projects p ON p.id=v.project_id WHERE r.mode='official' GROUP BY r.id,p.id ORDER BY r.id,score DESC").all()).results);
  if(p==='/api/master/close'&&m==='POST'){const {roundId}=await req.json();const r=await env.DB.prepare("UPDATE rounds SET status='closed' WHERE id=? AND status='open'").bind(roundId).run();return json({closed:r.meta.changes===1});}
+ const ai=await nacho(req.clone(),env);if(ai)return ai;
  const op=await operations(req.clone(),env.DB);if(op)return op;
  const response=await master(req,env.DB);if(response)return response;
  return json({error:'Ruta no disponible'},404);
