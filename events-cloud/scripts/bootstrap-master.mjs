@@ -1,0 +1,10 @@
+import {passwordHash} from '../src/auth.js';
+import {randomUUID} from 'node:crypto';
+import {writeFile} from 'node:fs/promises';
+const username=process.env.MASTER_USERNAME?.trim().toLowerCase(),password=process.env.MASTER_PASSWORD;
+if(!username||!password||password.length<16||password.length>128)throw Error('Set MASTER_USERNAME and MASTER_PASSWORD privately (16–128 characters)');
+const q=s=>"'"+s.replaceAll("'","''")+"'";
+const hash=await passwordHash(password);
+const sql="INSERT INTO jurors(id,username,password_hash,role) SELECT "+[randomUUID(),username,hash,'master'].map(q).join(',')+" WHERE NOT EXISTS(SELECT 1 FROM jurors WHERE role='master');\n";
+await writeFile('master-bootstrap.private.sql',sql,{flag:'wx',mode:0o600});
+console.log('Private SQL generated. Execute against staging D1, then securely remove file and clear environment variables. Existing Master is not overwritten.');
