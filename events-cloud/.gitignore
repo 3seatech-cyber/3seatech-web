@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.env*
+.dev.vars*
+*.private.sql
+backup*.sql
+*.db
+*.sqlite*
+proyectos-qr-privado.json
