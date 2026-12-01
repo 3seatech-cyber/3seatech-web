@@ -10,3 +10,6 @@ directory = "./public"
 binding = "DB"
 database_name = "3seatech-events-cloud"
 database_id = "REPLACE_WITH_D1_ID"
+
+[ai]
+binding = "AI"
