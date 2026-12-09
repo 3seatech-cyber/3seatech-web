@@ -2,7 +2,7 @@ name = "seatech-contact"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
-routes = [{ pattern = "3seatech.com/api/contact", zone_name = "3seatech.com" }]
+routes = [{ pattern = "3seatech.com/api/contact", zone_name = "3seatech.com" }, { pattern = "data.3seatech.com/api/contact", zone_name = "3seatech.com" }]
 
 [[send_email]]
 name = "CONTACT_EMAIL"
