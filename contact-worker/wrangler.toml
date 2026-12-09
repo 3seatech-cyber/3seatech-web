@@ -1,0 +1,14 @@
+name = "seatech-contact"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "3seatech.com/api/contact", zone_name = "3seatech.com" }]
+
+[[send_email]]
+name = "CONTACT_EMAIL"
+destination_address = "3.seatech@gmail.com"
+
+[[ratelimits]]
+name = "CONTACT_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
