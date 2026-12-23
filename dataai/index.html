@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#023047">
 <meta name="description" content="3.SEATECH DataAI — plataforma de datos, WebSync e inteligencia artificial.">
 <title>3.SEATECH DataAI</title>
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 <main class="shell">
@@ -18,17 +18,17 @@
 <section class="access">
   <div class="status"><span class="dot"></span><span>Plataforma DataAI disponible</span><span id="apiState" class="api-state">Servidor analítico: verificando…</span></div>
   <div class="card">
-    <p class="kicker">ACCESO SEGURO</p><h2>Iniciar sesión</h2><p class="muted">Ingrese sus credenciales para acceder al entorno DataAI.</p>
-    <form id="loginForm">
+    <p class="kicker">ACCESO SEGURO</p><h2>Iniciar sesión</h2><p class="muted">Master: ingreso directo. Usuario: escanee el QR personal que le entregue el administrador e ingrese sus credenciales.</p>
+    <p id="qrMessage" class="qr-message" hidden>QR recibido. Ingrese con su cuenta de registro.</p><form id="loginForm">
       <label>Usuario<input id="user" name="user" autocomplete="username" required placeholder="usuario"></label>
       <label>Contraseña<input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••••"></label>
       <button type="submit">INGRESAR A DATAAI <span>→</span></button>
       <p id="loginMsg" class="message" aria-live="polite"></p>
     </form>
-    <p class="muted">Si el servidor se desconecta, puede entrar con la última copia local cifrada de una cuenta que ya haya iniciado sesión en este dispositivo.</p><div class="features"><span>◉ WebSync</span><span>◉ Data Upload</span><span>◉ Forecast IA</span></div>
+    <div class="access-request"><strong>¿Aún no tiene acceso?</strong><p>Solicite una cuenta o coordine una demostración con 3.SEATECH.</p><a href="/demo.html">Solicitar acceso / contactar</a><a class="email" href="mailto:3.seatech@gmail.com?subject=Acceso%20DataAI">3.seatech@gmail.com</a></div><p class="muted">Si el servidor se desconecta, puede entrar con la última copia local cifrada de una cuenta que ya haya iniciado sesión en este dispositivo.</p><div class="features"><span>◉ WebSync</span><span>◉ Data Upload</span><span>◉ Forecast IA</span></div>
   </div>
   <p class="foot">3.SEATECH · DataAI Platform · 2026</p>
 </section>
 </main>
-<script src="config.js?v=2"></script><script src="vault.js"></script><script src="app.js?v=reports"></script>
+<script src="config.js?v=2"></script><script src="vault.js?v=19"></script><script src="app.js?v=19"></script>
 </body></html>
