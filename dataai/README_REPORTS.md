@@ -1,13 +1,12 @@
-# DataAI — registro privado y demo Master
+# DataAI · Registro mediante QR y observatorio integrado
 
-Frontend Cloudflare Pages (`dataai/`) → HTTPS API `api-data.3seatech.com` → túnel existente → FastAPI `127.0.0.1:8765` → SQLite local.
+Cloudflare Pages (`dataai/`) → `api-data.3seatech.com` → túnel existente → FastAPI `127.0.0.1:8765` → SQLite local.
 
-- Inicio de sesión conserva la identidad visual. El backend actualizado es obligatorio para las funciones de denuncia.
-- Master: todos los reportes, gestión de usuarios, cambios de estado y demo sintética conservada en `demo-dashboard.*`.
-- Usuario: sus reportes, seguimiento y mapa; controles de acceso aplicados en API, no solo en pantalla.
-- Registro: tipo, distrito, GPS/coordenadas, comentarios, checklist, imágenes/audio (3 archivos de 8 MB), UUID idempotente.
-- Offline: service worker de recursos públicos; IndexedDB AES-GCM por cuenta, contraseña derivada con PBKDF2, vencimiento offline de 7 días. El cliente reintenta los nuevos casos, nunca confirma recepción sin respuesta del backend. Cartografía base puede faltar offline. No almacena respuestas privadas en Cache Storage.
-- Los datos y evidencias de denuncias se guardan en el servidor local, nunca en GitHub. Los archivos de demostración no se mezclan con los casos reales.
-- Endpoints: `GET/POST /api/reports`, `POST /api/reports/{id}/updates`, `GET /api/reports/{id}/evidence/{eid}`, `GET/POST /api/users` (Master), `GET /api/simulation/saved` (Master).
-- Migración: sustituir los archivos del backend con el paquete de servidor, manteniendo las carpetas `data`, `uploads`, `knowledge` y las credenciales existentes. Ejecutar `INICIAR_SERVIDOR_DATAAI.bat`; verificar `/health` con `reports:true`.
-- Seguridad operativa: cifrado de disco, protección de copias, HTTPS, cuentas individuales, límites de archivos y política de retención antes de uso real. No constituye denuncia oficial.
+- Login: se conserva el formulario comercial de solicitud de acceso en `/demo.html`, vía `/api/contact` existente, y contacto directo de 3.SEATECH. No se modifican la portada ni los demás subdominios.
+- Master: cuenta existente, administración de cuentas y emisión/renovación de QR personales. El QR contiene un token aleatorio en el fragmento del enlace, no la contraseña. Solo se conserva su hash en SQLite. Renovarlo invalida el anterior y las sesiones asociadas. Compartir QR y contraseña por canales separados.
+- Usuario: ingreso con QR personal más credenciales. Solo registra múltiples denuncias, verifica comprobante de recepción y pendientes locales. No puede listar denuncias, consultar evidencias almacenadas, cambiar estados ni acceder a la demo; la API aplica restricciones. No existe un límite de cantidad de denuncias por cuenta (sí límites de evidencias, almacenamiento disponible y uso razonable).
+- Master: bandeja lateral desplazable, filtros y selección vinculados al mapa; vista real y demo alternan en la misma página; estado y comentarios de evaluación. Pronóstico exploratorio del volumen de registros en seguimiento/cerrados: promedio de hasta 28 días completos; mínimo 7 días y 3 casos evaluados; horizonte 7 días. No predice delitos reales ni riesgo individual.
+- Demo: 18 zonas, un día simulado por cada avance de 5 s mientras se ejecuta, 10 anomalías inyectadas en zonas distintas, AE MLP con error calculado y umbral de calibración; se reportan inyectadas, detectadas y verdaderos positivos. Histórico, acumulado, IDW y alertas; días persistentes en `demo_days`, no se escriben denuncias reales. Validación reproducible de 90 jornadas sintéticas con 10 detecciones de 10 inyectadas por jornada.
+- Offline: acceso previamente validado con contraseña + mismo QR para usuario (7 días); IndexedDB cifrado AES-GCM/PBKDF2. El envío se confirma solo tras respuesta de API; UUID idempotente. Reautenticar mediante QR válido si el servidor vence o renueva la sesión. Cartografía base puede faltar offline. No borrar datos locales con pendientes.
+- Migración obligatoria: respaldar `data`, `uploads`, `knowledge`; conservar credenciales existentes, copiar archivos del backend, ejecutar `INICIAR_SERVIDOR_DATAAI.bat`. Verificar `GET /health` con `version:19.0.0` y `reports:true`. A las cuentas previas se les debe emitir un nuevo QR. No cambiar túnel ni destino.
+- Seguridad operativa: cifrado de disco, backups protegidos, HTTPS, retención de evidencias y privacidad. No constituye denuncia oficial ni servicio de emergencia.
